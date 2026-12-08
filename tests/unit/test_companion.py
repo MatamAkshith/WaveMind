@@ -42,7 +42,7 @@ class FakeResponse:
 
 
 @pytest.fixture
-def client():
+def client(test_db):
     fake_provider = FakeProvider()
     app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=1)
     app.dependency_overrides[get_companion_provider] = lambda: fake_provider

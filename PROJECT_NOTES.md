@@ -204,11 +204,17 @@ Design, implement, and rigorously evaluate an end-to-end, functional, web-based 
 - **ORM**: SQLAlchemy 2.0 (declarative mapped models)
 - **Migrations**: Alembic
 
-### 8.4 AI & Machine Learning `[CONFIRMED & PENDING SELECTION]`
-- **Emotion Classification**: Hugging Face Transformers `[PENDING MODEL SELECTION]`
-- **Embedding Generation**: Sentence Transformers `[PENDING MODEL SELECTION]`
-- **Language Model**: Google Gemini API (via official SDK / google-genai) `[PENDING MODEL SELECTION]`
-- **Vector Search**: PostgreSQL `pgvector` native cosine distance (`<=>` operator) `[CONFIRMED]`
+### 8.4 AI & Machine Learning `[PARTIALLY VERIFIED]`
+
+- **Emotion Classification**: Hugging Face Transformers.
+  - Baseline model: `j-hartmann/emotion-english-distilroberta-base`
+  - Status: Locally downloaded and experimentally evaluated.
+- **Embedding Generation**: Sentence Transformers.
+  - Candidate: `sentence-transformers/all-MiniLM-L6-v2`
+  - Status: Pending installation and benchmarking.
+- **Language Model**: Google Gemini API (official SDK / google-genai).
+  - Status: Existing application integration; exact model variant pending verification.
+- **Vector Search**: PostgreSQL `pgvector` native cosine distance (`<=>` operator) `[CONFIRMED]`.
 
 ### 8.5 Authentication & Tooling `[CONFIRMED]`
 - **Auth**: PyJWT / python-jose, Passlib (bcrypt/argon2)
@@ -340,32 +346,62 @@ WaveMind is architected as a clean, cohesive modular monolith consisting of:
 
 ## 11. AI Model Registry
 
-> **Critical Notice**: Model selections listed below represent active candidates under technical evaluation. Exact model weights, dimensions, and versions will be confirmed and benchmarked during Phase 5.
+> **Model Registry Notice**: Model statuses are tracked individually. Experimentally evaluated baselines are distinguished from production-approved models. All performance claims must be supported by recorded evaluation results.
 
-### 11.1 Emotion Classification Model `[PENDING SELECTION & VERIFICATION]`
-- **Status**: Candidate Evaluation Stage
-- **Candidate 1**: `j-hartmann/emotion-english-distilroberta-base` (Hugging Face)
-  - Intended Task: Multi-class emotion classification (joy, sadness, anger, fear, surprise, disgust, neutral).
-  - Architecture: DistilRoBERTa.
-  - License: Apache 2.0 / Open Source.
-  - Source: Hugging Face Model Hub (official documentation to be verified during Phase 5).
-  - Limitations: English text only; short context window; sensitive to colloquialisms and informal syntax.
-- **Candidate 2**: `bhadresh-ps/roberta-base-go_emotions`
-  - Intended Task: Fine-grained emotion classification across 28 GoEmotions categories.
-  - Source: Hugging Face Model Hub.
-  - Status: Under architectural comparison.
+### 11.1 Emotion Classification Model `[BASELINE EVALUATED]`
 
-### 11.2 Text Embedding Model `[PENDING SELECTION & VERIFICATION]`
-- **Status**: Candidate Evaluation Stage
-- **Candidate 1**: `sentence-transformers/all-MiniLM-L6-v2`
-  - Intended Task: Dense semantic sentence embedding for vector similarity search.
-  - Vector Dimension: 384 dimensions.
-  - Source: Sentence-Transformers official documentation.
-  - Selection Rationale: High inference speed, low memory footprint, strong benchmark performance on semantic textual similarity (STS).
-  - Limitations: Truncation at 256 tokens; optimal for concise memory propositions.
-- **Candidate 2**: `BAAI/bge-small-en-v1.5`
-  - Vector Dimension: 384 dimensions.
-  - Status: Secondary candidate for benchmarking retrieval recall.
+- **Selected Baseline**: `j-hartmann/emotion-english-distilroberta-base`
+- **Architecture**: DistilRoBERTa.
+- **Task**: Seven-class emotion classification:
+  anger, disgust, fear, joy, neutral, sadness, surprise.
+- **Framework**: Hugging Face Transformers with PyTorch.
+- **Execution Device**: Apple MPS on Apple M1 Pro.
+
+#### Experimental Evaluation
+
+- Evaluation dataset: `backend/data/emotion_eval.csv`
+- Dataset size: 70 manually labelled examples.
+- Class distribution: 10 examples per emotion.
+- Indian-English examples: 14.
+- Standard-English examples: 56.
+- Overall accuracy: 85.71% (60/70).
+- Macro F1-score: 0.85.
+- Weighted F1-score: 0.85.
+- Standard-English accuracy: 85.71%.
+- Indian-English accuracy: 85.71%.
+
+#### Initial Performance Benchmark
+
+- Model loading time: 1.806 seconds.
+- Warm inference time: 36 milliseconds for four sentences.
+- Average inference time: approximately 9 milliseconds per sentence.
+- Hardware: Apple M1 Pro using MPS.
+
+#### Known Limitations
+
+- Neutral and anger recall were both 0.70 in the evaluation.
+- The dataset is small and manually authored.
+- Confidence scores do not guarantee prediction correctness.
+- Indian-English evaluation coverage is limited.
+- The results are preliminary and are not independent benchmark evidence.
+
+#### Status
+
+`[BASELINE EVALUATED — PRODUCTION VALIDATION PENDING]`
+
+The alternative GoEmotions candidate remains unevaluated.
+
+### 11.2 Text Embedding Model `[PENDING EVALUATION]`
+
+- **Candidate**: `sentence-transformers/all-MiniLM-L6-v2`
+- **Intended Task**: Dense semantic sentence embedding.
+- **Expected Vector Dimension**: 384.
+- **Status**: Selected for initial experimentation; installation and benchmarking pending.
+- **Next Steps**:
+  - Verify local inference.
+  - Benchmark latency and memory usage.
+  - Evaluate semantic similarity.
+  - Compare retrieval quality before finalizing selection.
 
 ### 11.3 Large Language Model (Generation) `[PENDING SELECTION & VERIFICATION]`
 - **Status**: Candidate Evaluation Stage
@@ -710,15 +746,34 @@ The WaveMind development team consists of three members:
 
 ## 28. Current Status
 
-- **Current Phase**: Phase 0 (Repository Foundation) `[COMPLETED]`
-- **Repository Skeleton**: Created with full modular structure across backend, frontend, tests, docs, and research directories.
-- **Application Code**: None written (0 bytes in all source files) `[NOT YET IMPLEMENTED]`.
-- **Dependencies**: None installed `[NOT YET IMPLEMENTED]`.
-- **Decisions Pending**:
-  - Exact emotion classification model selection.
-  - Exact sentence embedding model selection and vector dimension.
-  - Specific Gemini model variant (`gemini-1.5-flash` vs `gemini-1.5-pro`).
-  - Personal Git branch names for Developer 1 and Developer 2.
+- **Repository Foundation**: `[COMPLETED]`
+- **Application Foundation**: `[IMPLEMENTED]`
+- **Authentication**: `[IMPLEMENTED]`
+- **Core Personal Data Features**: `[IMPLEMENTED]`
+- **AI Companion**: `[IMPLEMENTED]`
+- **Emotion Classification**: `[BASELINE EVALUATED]`
+- **Text Embeddings**: `[PENDING EVALUATION]`
+- **Long-Term Semantic Memory**: `[NOT YET IMPLEMENTED]`
+- **RAG Integration**: `[NOT YET IMPLEMENTED]`
+
+### Verified Development Results
+
+- PostgreSQL database initialized and Alembic migrations applied.
+- Backend test suite: 26/26 tests passed.
+- Emotion classifier executed successfully using Apple MPS.
+- Emotion evaluation dataset: 70 examples across seven classes.
+- Preliminary emotion classification accuracy: 85.71%.
+- AI dependencies isolated in `backend/ai-venv`.
+- Environment variables and virtual environments excluded from Git.
+
+### Immediate Development Priorities
+
+1. Complete emotion classifier validation.
+2. Evaluate alternative emotion classification models if necessary.
+3. Install and benchmark the embedding model.
+4. Evaluate semantic similarity and retrieval.
+5. Implement user-isolated long-term memory using PostgreSQL and pgvector.
+6. Integrate the complete AI pipeline with the existing application.
 
 ---
 

@@ -1,0 +1,71 @@
+text,expected_emotion,category
+"I've been feeling lonely lately.",sadness,standard
+"I miss how things used to be.",sadness,standard
+"Yaar, I'm feeling very low today.",sadness,indian_english
+"I feel like nobody understands me.",sadness,standard
+"I've been crying a lot recently.",sadness,standard
+"I'm really happy with my progress.",joy,standard
+"Today was one of the best days ever!",joy,standard
+"Finally yaar, our team won the hackathon!",joy,indian_english
+"I'm excited about what comes next.",joy,standard
+"Spending time with my friends made my day.",joy,standard
+"I'm extremely frustrated with this situation.",anger,standard
+"Why does nobody listen to what I'm saying?",anger,standard
+"I'm so irritated that this keeps happening.",anger,standard
+"Yaar, I'm fed up with these constant delays.",anger,indian_english
+"I can't believe they treated me like that.",anger,standard
+"I'm scared about what might happen tomorrow.",fear,standard
+"I'm worried that I'll fail my exams.",fear,standard
+"There is too much pending work and I'm panicking.",fear,standard
+"Yaar, I'm tense about my project submission.",fear,indian_english
+"What if everything goes wrong during the presentation?",fear,standard
+"I can't believe I actually won!",surprise,standard
+"Wait, you finished the entire project already?",surprise,standard
+"Yaar, I didn't expect this result at all!",surprise,indian_english
+"That was completely unexpected.",surprise,standard
+"What? They selected our team for the finals?",surprise,standard
+"I attended three lectures today.",neutral,standard
+"My classes start at nine tomorrow.",neutral,standard
+"I uploaded the project files to GitHub.",neutral,standard
+"Yaar, the lab exam is scheduled for Friday.",neutral,indian_english
+"The database contains user and journal tables.",neutral,standard
+"The smell of rotten food is disgusting.",disgust,standard
+"I feel sick when I see spoiled food.",disgust,standard
+"That dirty kitchen makes me uncomfortable.",disgust,standard
+"Yaar, this food tastes really awful.",disgust,indian_english
+"I find the behaviour described in that story repulsive.",disgust,standard
+"I feel completely hopeless about the situation.",sadness,standard
+"I wish things had turned out differently.",sadness,standard
+"Even after trying so hard, I feel disappointed.",sadness,standard
+"Yaar, nothing seems to be working out today.",sadness,indian_english
+"I feel empty despite being around people.",sadness,standard
+"I'm proud of what our team accomplished.",joy,standard
+"Getting that internship made me incredibly happy.",joy,standard
+"At last, my hard work has paid off!",joy,standard
+"Yaar, today has been such a good day!",joy,indian_english
+"I feel grateful for all the support I've received.",joy,standard
+"I'm annoyed that nobody followed the instructions.",anger,standard
+"This repeated mistake is driving me crazy.",anger,standard
+"I am furious about the unfair decision.",anger,standard
+"Yaar, why is this happening again?",anger,indian_english
+"I hate being interrupted every time I speak.",anger,standard
+"I'm anxious about the results coming tomorrow.",fear,standard
+"I don't know whether I'll be able to handle this.",fear,standard
+"The thought of speaking in front of everyone scares me.",fear,standard
+"Yaar, I'm worried about whether I'll clear the exam.",fear,indian_english
+"I'm afraid of disappointing my family.",fear,standard
+"That announcement caught me completely off guard.",surprise,standard
+"I never expected my application to get accepted!",surprise,standard
+"Seriously? The results came out already?",surprise,indian_english
+"That's the last thing I expected to hear.",surprise,standard
+"Wow, I didn't know you could do that!",surprise,standard
+"I usually have lunch around one in the afternoon.",neutral,standard
+"The project has three modules and two dashboards.",neutral,standard
+"I submitted my assignment before the deadline.",neutral,standard
+"Yaar, the next class is in room 204.",neutral,indian_english
+"My laptop is connected to the college Wi-Fi.",neutral,standard
+"The rotten smell from the garbage bin is unbearable.",disgust,standard
+"I find that person's dishonest behaviour repulsive.",disgust,standard
+"Seeing insects crawling over the food makes me sick.",disgust,standard
+"Yaar, this place is so dirty and unpleasant.",disgust,indian_english
+"The spoiled milk has a horrible smell.",disgust,standard

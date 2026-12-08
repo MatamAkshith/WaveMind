@@ -17,3 +17,6 @@ dist/
 # Testing and tooling
 .pytest_cache/
 .coverage
+
+ai-venv/
+backend/ai-venv/
